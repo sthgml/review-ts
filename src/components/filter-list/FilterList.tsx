@@ -132,13 +132,11 @@ export default function FilterList({
       // console.log(diff, '<', selectedMilliEnd);
       // console.log(diff, '>', selectedMilliStart);
       // console.log(diff < selectedMilliEnd && diff > selectedMilliStart);
-      return diff < selectedMilliEnd && diff > selectedMilliStart;
+      return diff < selectedMilliEnd && diff >= selectedMilliStart;
     });
 
-    console.log(documents);
-    console.log(filteredDocuments);
     setDiaryData(filteredDocuments);
-  }, [selected]);
+  }, [selected, documents]);
 
   return (
     <Container className="filterList">

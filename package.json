@@ -12,6 +12,15 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
+  "engines": {
+    "node": "26.x"
+  },
+  "targets": {
+    "default": {
+      "context": "browser",
+      "includeNodeModules": true
+    }
+  },
   "devDependencies": {
     "@eslint/eslintrc": "^3.0.2",
     "@eslint/js": "^9.1.1",
@@ -35,6 +44,7 @@
     "typescript-eslint": "^7.7.1"
   },
   "dependencies": {
+    "@sentry/react": "^11.30.0",
     "firebase": "^10.11.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
@@ -42,6 +52,9 @@
     "react-router-dom": "^6.23.0",
     "styled-components": "^5.3.10",
     "styled-reset": "^4.5.2"
+  },
+  "@parcel/resolver-default": {
+    "packageExports": true
   },
   "staticFiles": {
     "staticPath": "static"

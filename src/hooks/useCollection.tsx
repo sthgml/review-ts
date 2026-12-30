@@ -4,6 +4,7 @@ import {
 } from 'firebase/firestore';
 import { useEffect, useState } from 'react';
 import { appFireStore } from '../firebase/config';
+import reportError from '../sentry';
 
 function useCollection(
   transaction: string,
@@ -37,6 +38,7 @@ function useCollection(
       },
       // 에러함수
       (errMsg: string) => {
+        reportError(errMsg, 'firestore-subscribe');
         setError(errMsg);
       },
     );

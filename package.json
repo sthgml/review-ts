@@ -15,6 +15,12 @@
   "engines": {
     "node": "26.x"
   },
+  "targets": {
+    "default": {
+      "context": "browser",
+      "includeNodeModules": true
+    }
+  },
   "devDependencies": {
     "@eslint/eslintrc": "^3.0.2",
     "@eslint/js": "^9.1.1",

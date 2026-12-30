@@ -2,6 +2,7 @@ import styled from 'styled-components';
 import { useState } from 'react';
 import { type DocumentData } from 'firebase/firestore';
 import DiaryList from '../components/diary-list/DiaryList';
+import DueList from '../components/diary-list/DueList';
 import BtnNew from '../components/today-modal/BtnNew';
 import TodayModal from '../components/today-modal/TodayModal';
 import FilterList from '../components/filter-list/FilterList';
@@ -10,6 +11,7 @@ import useCollection from '../hooks/useCollection';
 import useStateContexts from '../hooks/useStateContexts';
 import GraphList from '../components/my-statistics/GraphList';
 import useAuthContext from '../hooks/useAuthContext';
+import { splitByDue } from '../utils/dueReview';
 
 const Container = styled.main`
   div.diary-panel {
@@ -72,6 +74,13 @@ export default function HomePage() {
   const [diaryData, setDiaryData] = useState<DocumentData[] | null>(documents);
   const [selected, setSelected] = useState<FilterData>(filterData[0]);
 
+  const isAllSelected = selected.label === '모든 기록';
+  const { due, rest } = splitByDue(documents ?? [], Date.now());
+  const hasDocuments = !!documents?.length;
+  // 첫 화면에서는 복습할 기록을 위에 따로 보여주므로, 아래 목록에서는 뺀다
+  const listData = isAllSelected ? rest : diaryData ?? [];
+  const isEveryRecordDue = isAllSelected && hasDocuments && !rest.length;
+
   return (
     <Container>
       <div className="diary-panel">
@@ -81,11 +90,9 @@ export default function HomePage() {
           selected={selected}
         />
         <div className="diary-list-container">
-          {selected.label === '모든 기록' && <GraphList data={documents} />}
-          <DiaryList
-            selected={selected}
-            diaryData={diaryData ?? []}
-          />
+          {isAllSelected && hasDocuments && <DueList due={due} />}
+          {isAllSelected && <GraphList data={documents} />}
+          {!isEveryRecordDue && <DiaryList selected={selected} diaryData={listData} />}
         </div>
       </div>
       <BtnNew />

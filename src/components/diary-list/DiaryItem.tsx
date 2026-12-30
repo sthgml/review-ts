@@ -5,11 +5,11 @@ import styled from 'styled-components';
 import useFirestore from '../../hooks/useFireStore';
 
 import DiaryBtns from './DiaryBtns';
-import TextArea from '../common/TextArea';
 
 import useStateContexts from '../../hooks/useStateContexts';
 import getTimeString from '../../utils/getTimeString';
 import ProgressBar from './ProgressBar';
+import TypingPractice from '../typing-practice/TypingPractice';
 
 const Container = styled.article`
   display: flex;
@@ -47,23 +47,6 @@ const Container = styled.article`
   .note-dates {
     width: 100%;
   }
-
-  .note-content {
-    background: none;
-    width: 100%;
-    min-height: 10px;
-    max-height: 400px;
-    font-size: 14px;
-    color: ${({ theme }) => theme.colors.text};
-    line-height: 20px;
-    resize: none;
-    border-radius: 8px;
-    padding: 4px;
-
-    &:hover {
-      background-color: ${({ theme }) => theme.colors.background3};
-    }
-  }
 `;
 
 type DiaryItemProps = {
@@ -82,14 +65,23 @@ export default function DiaryItem({ data }: DiaryItemProps) {
     }
   }, [data.lastUpdatedTime]);
 
-  const { deleteDocument } = useFirestore('diary');
+  const { deleteDocument, updateDocument } = useFirestore('diary');
+
   const handleDelete = () => {
     if (window.confirm('정말로 삭제하시겠습니까?')) deleteDocument(data.id);
   };
+
   const handleUpdate = () => {
     setIsModalOpen(true);
     setSelected(data);
   };
+
+  // 내용은 그대로 두고 복습 횟수와 마지막 복습 시각만 갱신한다
+  const handleReviewComplete = () => updateDocument(
+    data.id,
+    {},
+    (data.reviewCnt || 1) + 1,
+  );
 
   return (
     <Container className="note-article">
@@ -110,7 +102,7 @@ export default function DiaryItem({ data }: DiaryItemProps) {
         )}
       </div>
       <ProgressBar reviewCnt={data.reviewCnt} />
-      <TextArea placeholder={data.doc.text} value={data.doc.text} />
+      <TypingPractice text={data.doc.text} onComplete={handleReviewComplete} />
       <DiaryBtns fns={{ handleDelete, handleUpdate }} />
     </Container>
   );

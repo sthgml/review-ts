@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { type DocumentData } from 'firebase/firestore';
 import DiaryList from '../components/diary-list/DiaryList';
 import BtnNew from '../components/today-modal/BtnNew';
@@ -71,12 +71,6 @@ export default function HomePage() {
   const { isModalOpen } = useStateContexts();
   const [diaryData, setDiaryData] = useState<DocumentData[] | null>(documents);
   const [selected, setSelected] = useState<FilterData>(filterData[0]);
-
-  useEffect(() => {
-    if (documents) {
-      setDiaryData(documents);
-    }
-  }, [isModalOpen, documents]);
 
   return (
     <Container>

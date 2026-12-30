@@ -126,7 +126,7 @@ function useFirestore(transaction: string) {
 
   const updateDocument = async (
     id: string,
-    data: {'doc.text': string; 'doc.title': string},
+    data: {'doc.text'?: string; 'doc.title'?: string},
     newReviewCnt: number,
   ) => {
     try {
@@ -138,8 +138,10 @@ function useFirestore(transaction: string) {
         reviewCnt: newReviewCnt,
       });
       dispatch({ type: 'updateDoc' });
+      return true;
     } catch (error) {
       dispatch({ type: 'error', payload: error.message });
+      return false;
     }
   };
 

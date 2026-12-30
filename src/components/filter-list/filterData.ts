@@ -10,7 +10,7 @@ export const filterData: FilterData[] = [{
   label: '모든 기록',
   className: 'tap-all',
   startTime: 0,
-  endTime: 9999,
+  endTime: Infinity,
   percent: 42,
 }, {
   label: '24시간 이내',

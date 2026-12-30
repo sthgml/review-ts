@@ -6,11 +6,13 @@ import HomePage from './pages/HomePage';
 import JoinPage from './pages/JoinPage';
 import LoginPage from './pages/LoginPage';
 import MyPage from './pages/MyPage';
+import RouteErrorPage from './pages/RouteErrorPage';
 
 const useProtectedRoute = (user: UserInfo | null) => {
   const routes = [
     {
       element: <Layout />,
+      errorElement: <RouteErrorPage />,
       children: [
         { path: '/', element: user ? <HomePage /> : <Navigate to="/login" /> },
         { path: '/join', element: user ? <Navigate to="/" replace /> : <JoinPage /> },

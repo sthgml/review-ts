@@ -1,6 +1,9 @@
+import './sentry';
 import ReactDOM from 'react-dom/client';
 import { createElement, ReactNode } from 'react';
+import { ErrorBoundary } from '@sentry/react';
 import App from './App';
+import CrashFallback from './components/common/crash-fallback/CrashFallback';
 import { StateProvider } from './contexts/StateContexts';
 
 import { AuthContextProvider } from './contexts/AuthContext';
@@ -29,12 +32,14 @@ const element = document.getElementById('root');
 if (element) {
   const root = ReactDOM.createRoot(element);
   root.render(
-    <MultiContextProvider contexts={[
-      StateProvider,
-      AuthContextProvider,
-    ]}
-    >
-      <App />
-    </MultiContextProvider>,
+    <ErrorBoundary fallback={<CrashFallback />}>
+      <MultiContextProvider contexts={[
+        StateProvider,
+        AuthContextProvider,
+      ]}
+      >
+        <App />
+      </MultiContextProvider>
+    </ErrorBoundary>,
   );
 }

@@ -5,6 +5,7 @@ import {
   addDoc, collection, deleteDoc, doc as useDoc, updateDoc,
 } from 'firebase/firestore';
 import { appFireStore, timestamp } from '../firebase/config';
+import reportError from '../sentry';
 
 const initState = {
   document: null,
@@ -110,6 +111,7 @@ function useFirestore(transaction: string) {
       const docRef = await addDoc(colRef, { doc, createdTime, reviewCnt });
       dispatch({ type: 'addDoc', payload: docRef });
     } catch (error) {
+      reportError(error, 'firestore-add');
       dispatch({ type: 'error', payload: error.message });
     }
   };
@@ -120,6 +122,7 @@ function useFirestore(transaction: string) {
       await deleteDoc(docRef);
       dispatch({ type: 'deleteDoc' });
     } catch (error) {
+      reportError(error, 'firestore-delete');
       dispatch({ type: 'error', payload: error.message });
     }
   };
@@ -139,6 +142,7 @@ function useFirestore(transaction: string) {
       });
       dispatch({ type: 'updateDoc' });
     } catch (error) {
+      reportError(error, 'firestore-update');
       dispatch({ type: 'error', payload: error.message });
     }
   };
